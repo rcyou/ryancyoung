@@ -5,7 +5,25 @@ const pluginRss = require("@11ty/eleventy-plugin-rss");
 const rssPlugin = pluginRss.default;
 
 
+// Case study tags, used in the markdown files
+const attr = (value = "") => String(value).replace(/"/g, "&quot;");
+const image = (src, alt, cls = "") =>
+  `<img${cls ? ` class="${cls}"` : ""} loading="lazy" src="${src}" alt="${attr(alt)}">`;
+const figureHtml = (size, body, caption) =>
+  `<figure class="${size} page-margin">\n${body}\n${caption ? `<figcaption class="caption small-text-16 mono">${caption}</figcaption>\n` : ""}</figure>`;
+
+
 module.exports = function(eleventyConfig) {
+  // {% part "Eyebrow" %} markdown {% endpart %}
+  eleventyConfig.addPairedShortcode("part", (content, eyebrow) =>
+    `<section class="page-margin contained">\n${eyebrow ? `<span class="small-text-16 mono eyebrow">${eyebrow}</span>\n` : ""}\n${content.trim()}\n\n</section>`);
+  // {% figure "src", "alt", "caption", "size", "img class" %}
+  eleventyConfig.addShortcode("figure", (src, alt, caption = "", size = "med", cls = "") =>
+    figureHtml(size, image(src, alt, cls), caption));
+  // {% images "large double-img", "caption" %} {% img "src", "alt", "class" %} {% endimages %}
+  eleventyConfig.addShortcode("img", image);
+  eleventyConfig.addPairedShortcode("images", (content, size, caption = "") =>
+    figureHtml(size, content.trim().replace(/\n\s*\n/g, "\n"), caption));
   eleventyConfig.addGlobalData("rootURL", "https://ryancyoung.com");
   eleventyConfig.setInputDirectory("src");
   eleventyConfig.setOutputDirectory("_site");
