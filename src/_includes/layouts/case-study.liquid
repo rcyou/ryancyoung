@@ -1,0 +1,60 @@
+---
+layout: layouts/tpl.liquid
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ primaryTitle | json }},
+  "description": {{ metaDescription | json }},
+  "image": "{{ rootURL }}{{ ogImagePath }}",
+  {% if published %}"datePublished": {{ published | json }},{% endif %}
+  "author": { "@type": "Person", "name": "Ryan Young", "url": "{{ rootURL }}/about/" },
+  "mainEntityOfPage": "{{ rootURL }}{{ page.url }}"
+}
+</script>
+
+<section id="lede" class="page-margin contained{% if reveal %} js-reveal{% endif %}">
+    <h1>{{ primaryTitle }}</h1>
+    <p class="big-text-24 summary">{{ metaDescription }}</p>
+    {%- if role or timeline or status %}
+    <div class="summary-list">
+        <span class="small-text-16 mono eyebrow">At a glance</span>
+        <ul class="bullet-list">
+            {%- if role %}<li>My role: {{ role }}</li>{% endif %}
+            {%- if timeline %}<li>Timeline: {{ timeline }}</li>{% endif %}
+            {%- if status %}<li>Status: {{ status }}</li>{% endif %}
+        </ul>
+    </div>
+    {%- endif %}
+    {%- if team %}
+    <div class="summary-list">
+        <span class="small-text-16 mono eyebrow">Team</span>
+        <ul class="bullet-list">
+            {%- for member in team %}<li>{{ member }}</li>{% endfor %}
+        </ul>
+    </div>
+    {%- endif %}
+    {%- if activities %}
+    <div class="summary-list">
+        <span class="small-text-16 mono eyebrow">Role &amp; Activities</span>
+        <ul class="bullet-list">
+            {%- for item in activities %}
+            <li>{% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}</li>
+            {%- endfor %}
+        </ul>
+        {%- if agency %}
+        <span class="eyebrow" data-hidden="hidden">Agency</span>
+        <span data-hidden="hidden">{{ agency }}</span>
+        {%- endif %}
+    </div>
+    {%- endif %}
+</section>
+
+{% if heroImage %}
+<figure class="large page-margin{% if reveal %} js-reveal{% endif %}">
+    <img src="{{ heroImage | url }}" alt="{{ heroAlt | escape }}">
+</figure>
+{% endif %}
+
+{{ content }}
