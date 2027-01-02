@@ -14,7 +14,7 @@ layout: layouts/tpl.liquid
 }
 </script>
 
-<section id="lede" class="page-margin contained">
+<section id="lede" class="page-margin contained{% if reveal %} js-reveal{% endif %}">
     <h1>{{ primaryTitle }}</h1>
     <p class="big-text-24 summary">{{ metaDescription }}</p>
     {%- if role or timeline or status %}
@@ -43,12 +43,16 @@ layout: layouts/tpl.liquid
             <li>{% if item.anchor %}<a href="#{{ item.anchor }}">{{ item.label }}</a>{% else %}{{ item.label }}{% endif %}</li>
             {%- endfor %}
         </ul>
+        {%- if agency %}
+        <span class="eyebrow" data-hidden="hidden">Agency</span>
+        <span data-hidden="hidden">{{ agency }}</span>
+        {%- endif %}
     </div>
     {%- endif %}
 </section>
 
 {% if heroImage %}
-<figure class="large page-margin">
+<figure class="large page-margin{% if reveal %} js-reveal{% endif %}">
     <img src="{{ heroImage | url }}" alt="{{ heroAlt | escape }}">
 </figure>
 {% endif %}

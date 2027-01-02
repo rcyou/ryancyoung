@@ -14,9 +14,9 @@ const figureHtml = (size, body, caption) =>
 
 
 module.exports = function(eleventyConfig) {
-  // {% part "Eyebrow" %} markdown {% endpart %}
-  eleventyConfig.addPairedShortcode("part", (content, eyebrow) =>
-    `<section class="page-margin contained">\n${eyebrow ? `<span class="small-text-16 mono eyebrow">${eyebrow}</span>\n` : ""}\n${content.trim()}\n\n</section>`);
+  // {% part "Eyebrow", "extra classes" %} markdown {% endpart %}
+  eleventyConfig.addPairedShortcode("part", (content, eyebrow, cls) =>
+    `<section class="page-margin contained${cls ? ` ${cls}` : ""}">\n${eyebrow ? `<span class="small-text-16 mono eyebrow">${eyebrow}</span>\n` : ""}\n${content.trim()}\n\n</section>`);
   // {% figure "src", "alt", "caption", "size", "img class" %}
   eleventyConfig.addShortcode("figure", (src, alt, caption = "", size = "med", cls = "") =>
     figureHtml(size, image(src, alt, cls), caption));
